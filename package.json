@@ -1,0 +1,8 @@
+{
+  "name": "correo-temporal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Correo temporal: genera una direccion, recibe codigos y enlaces, copia y pega.",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

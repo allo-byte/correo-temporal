@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correo temporal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Correo temporal</h1>
+    <span class="conn" id="conn" title="Estado de conexion"></span>
+  </header>
+
+  <section class="card">
+    <p class="label">Tu correo</p>
+    <div class="address" id="address">Generando…</div>
+    <div class="row">
+      <button id="copyAddress" disabled>Copiar correo</button>
+      <button id="newMail" class="ghost">Nuevo correo</button>
+    </div>
+    <p class="hint" id="providerInfo"></p>
+  </section>
+
+  <section class="card">
+    <p class="label">Codigo recibido</p>
+    <div class="code" id="code">——</div>
+    <div class="row">
+      <button id="copyCode" disabled>Copiar codigo</button>
+    </div>
+    <p class="hint" id="codeHint">Esperando correo…</p>
+    <div id="links" hidden>
+      <p class="label">Enlaces del mensaje</p>
+      <ul class="list" id="linkList"></ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <p class="label">Bandeja <span id="count"></span></p>
+    <ul class="list" id="inbox"></ul>
+    <p class="empty" id="empty">Aun no llegan mensajes. Usa el correo de arriba y espera unos segundos.</p>
+  </section>
+
+  <section class="card" id="detailCard" hidden>
+    <p class="label">Mensaje</p>
+    <p class="subject" id="dSubject"></p>
+    <p class="hint" id="dMeta"></p>
+    <pre id="dBody"></pre>
+  </section>
+
+  <section class="card" id="historyCard" hidden>
+    <p class="label">Correos anteriores</p>
+    <ul class="list" id="history"></ul>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
