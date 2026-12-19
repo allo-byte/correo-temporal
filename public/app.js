@@ -275,7 +275,7 @@
     try {
       const old = mailbox;
       mailbox = null; // la creacion no necesita credenciales
-      const { mailbox: box } = await api('/api/new', { method: 'POST', body: '{}' });
+      const { mailbox: box } = await api('/api/new', { method: 'POST', body: JSON.stringify({ provider: $('provider').value }) });
       if (old) remember(old);
       setMailbox(box);
       toast('Correo generado');
@@ -300,7 +300,43 @@
     else if (mailbox) startPolling();
   });
 
+  $('diag').addEventListener('click', async () => {
+    const btn = $('diag');
+    const ul = $('diagList');
+    btn.disabled = true;
+    btn.textContent = 'Probando…';
+    ul.textContent = '';
+    try {
+      const saved = mailbox;
+      mailbox = null;
+      const { results } = await api('/api/diag');
+      mailbox = saved;
+      for (const r of results) {
+        const li = document.createElement('li');
+        const grow = document.createElement('div');
+        grow.className = 'grow';
+        const top = document.createElement('div');
+        top.className = 'top';
+        top.textContent = `${r.ok ? 'OK' : 'FALLA'} · ${r.provider}`;
+        const sub = document.createElement('div');
+        sub.className = 'sub';
+        sub.textContent = r.ok ? `dominio ${r.domain} · ${r.ms} ms` : `${r.error} · ${r.ms} ms`;
+        grow.append(top, sub);
+        li.appendChild(grow);
+        ul.appendChild(li);
+      }
+    } catch (e) {
+      mailbox = store.get('tm.current', null);
+      toast(e.message, 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Probar proveedores';
+    }
+  });
+
   // ---------- arranque ----------
+  try { $('provider').value = localStorage.getItem('tm.provider') || ''; } catch { /* nada */ }
+  $('provider').addEventListener('change', () => { try { localStorage.setItem('tm.provider', $('provider').value); } catch { /* nada */ } });
   renderHistory();
   if (mailbox && mailbox.address && mailbox.token) {
     renderMailbox();

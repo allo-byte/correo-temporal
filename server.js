@@ -103,6 +103,22 @@ async function handleApi(req, res, url) {
     });
   }
 
+  if (req.method === 'GET' && url.pathname === '/api/diag') {
+    if (limited(ip, 'diag', 3)) return json(res, 429, { ok: false, error: 'Espera un minuto para repetir el diagnostico.' });
+    const results = await Promise.all(
+      order.map(async (name) => {
+        const t0 = Date.now();
+        try {
+          const box = await providers[name].create();
+          return { provider: providers[name].label, ok: true, ms: Date.now() - t0, domain: box.address.split('@')[1] };
+        } catch (e) {
+          return { provider: providers[name].label, ok: false, ms: Date.now() - t0, error: describe(e) };
+        }
+      })
+    );
+    return json(res, 200, { ok: true, results });
+  }
+
   const name = req.headers['x-provider'];
   const token = req.headers['x-token'] || '';
   if (!Object.hasOwn(providers, name) || !TOKEN_RE.test(token)) {

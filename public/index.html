@@ -20,6 +20,14 @@
       <button id="copyAddress" disabled>Copiar correo</button>
       <button id="newMail" class="ghost">Nuevo correo</button>
     </div>
+    <label class="hint" for="provider">Proveedor:
+      <select id="provider">
+        <option value="">Automatico</option>
+        <option value="mailtm">mail.tm</option>
+        <option value="mailgw">mail.gw</option>
+        <option value="guerrilla">Guerrilla Mail</option>
+      </select>
+    </label>
     <p class="hint" id="providerInfo"></p>
   </section>
 
@@ -47,6 +55,12 @@
     <p class="subject" id="dSubject"></p>
     <p class="hint" id="dMeta"></p>
     <pre id="dBody"></pre>
+  </section>
+
+  <section class="card">
+    <p class="label">Diagnostico</p>
+    <div class="row"><button id="diag" class="ghost">Probar proveedores</button></div>
+    <ul class="list" id="diagList"></ul>
   </section>
 
   <section class="card" id="historyCard" hidden>
