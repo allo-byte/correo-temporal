@@ -77,3 +77,4 @@ pre {
 #linkList li { flex-wrap: wrap; }
 #linkList .grow { flex-basis: 100%; }
 #linkList .top { white-space: normal; word-break: break-all; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+select { font: inherit; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
